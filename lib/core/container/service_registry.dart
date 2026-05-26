@@ -16,4 +16,16 @@ class ServiceRegistry {
     }
     return value;
   }
+
+  bool has(String key) {
+    return _services.containsKey(key);
+  }
+
+  List<String> keys() {
+    return _services.keys.toList(growable: false);
+  }
+
+  void clear() {
+    _services.clear();
+  }
 }

@@ -11,4 +11,8 @@ class AuthStore {
   void logout() {
     _isLoggedIn = false;
   }
+
+  void resetUserContext() {
+    _isLoggedIn = false;
+  }
 }

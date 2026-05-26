@@ -4,21 +4,16 @@ set -euo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname "$0")" && pwd)"
 FLUTTER_BIN="$ROOT_DIR/.tool/flutter-sdk/flutter/bin"
+CONFIG_FILE="lib/project_build_config.dart"
 
-INPUT_PROJECT="${FLUTTER_PROJECT:-${Flutter_PROJECT:-}}"
-if [[ -f "$ROOT_DIR/.env" ]]; then
-  # shellcheck disable=SC1091
-  source "$ROOT_DIR/.env"
+if [[ ! -f "$ROOT_DIR/$CONFIG_FILE" ]]; then
+  echo "Build config not found: $CONFIG_FILE" >&2
+  exit 1
 fi
 
-if [[ -n "$INPUT_PROJECT" ]]; then
-  SELECTED_PROJECT="$INPUT_PROJECT"
-else
-  SELECTED_PROJECT="${FLUTTER_PROJECT:-${Flutter_PROJECT:-}}"
-fi
-
+SELECTED_PROJECT="$(sed -n "s/^const String kProjectId = '\([^']*\)';/\1/p" "$ROOT_DIR/$CONFIG_FILE" | head -n 1)"
 if [[ -z "$SELECTED_PROJECT" ]]; then
-  echo "FLUTTER_PROJECT is not set. Please set FLUTTER_PROJECT in .env." >&2
+  echo "Cannot parse kProjectId from $CONFIG_FILE" >&2
   exit 1
 fi
 
@@ -37,8 +32,8 @@ cat > "$ROOT_DIR/$ACTIVE_TARGET" <<EOF_ACTIVE
 import 'package:moducore_platform_flutter/app_entry.dart';
 import 'package:moducore_platform_flutter/projects/${SELECTED_PROJECT}/index.dart' as project_entry;
 
-void main() {
-  runProjectApp(project_entry.bootstrapProject());
+Future<void> main() async {
+  await runProjectApp(project_entry.bootstrapProject());
 }
 EOF_ACTIVE
 
@@ -83,7 +78,7 @@ if [[ ! -x "$FLUTTER_BIN/flutter" ]]; then
   exit 1
 fi
 
-RUN_ARGS=(--target "$ACTIVE_TARGET" --dart-define "PROJECT_ID=$SELECTED_PROJECT")
+RUN_ARGS=(--target "$ACTIVE_TARGET")
 if [[ "$BUILD_MODE" == "release" ]]; then
   RUN_ARGS+=(--release)
 fi

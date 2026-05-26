@@ -8,6 +8,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: AppHeader(title: 'Project A Home'));
+    return const Center(child: AppHeader(title: 'Project A Home 啊啊！～！啊啊'));
   }
 }
