@@ -1,7 +1,10 @@
-import 'package:flutter/widgets.dart';
+// File: lib/projects/project_contract.dart
+import 'package:flutter/material.dart';
 
 abstract interface class ProjectContract {
   String get id;
-  String get name;
-  Widget buildHome();
+
+  ThemeData buildTheme();
+
+  Widget buildLayoutRoot();
 }

@@ -1,3 +1,4 @@
+// File: lib/core/stores/auth_store.dart
 class AuthStore {
   bool _isLoggedIn = false;
 

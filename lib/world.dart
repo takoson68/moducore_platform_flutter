@@ -1,5 +1,5 @@
-import 'core/boot/app_boot.dart';
-import 'core/container/container.dart';
+// File: lib/world.dart
+import 'core/index.dart';
 
 class World {
   World._();

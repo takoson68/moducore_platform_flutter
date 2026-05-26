@@ -42,3 +42,9 @@ Check the environment:
 - The Flutter SDK is installed in `.tool/flutter-sdk/flutter`.
 - `macOS` is the fastest path for everyday UI work and layout iteration.
 - Use `iOS` and `Android` only when you need platform-specific validation.
+
+## Structure Rules
+
+- Development structure is index-first and module-first.
+- Read: `lib/STRUCTURE_RULES.md`
+- Project runtime rule (env-driven project switch): `projects/PROJECT_RUNTIME_RULES.md`

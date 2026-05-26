@@ -1,3 +1,4 @@
+// File: lib/core/boot/app_boot.dart
 import '../utils/logger.dart';
 import 'boot.dart';
 

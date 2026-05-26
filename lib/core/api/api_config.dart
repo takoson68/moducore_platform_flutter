@@ -1,3 +1,4 @@
+// File: lib/core/api/api_config.dart
 class ApiConfig {
   const ApiConfig({required this.baseUrl, this.timeoutMs = 10000});
 

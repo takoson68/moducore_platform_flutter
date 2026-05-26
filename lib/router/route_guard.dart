@@ -1,3 +1,4 @@
+// File: lib/router/route_guard.dart
 import '../core/stores/auth_store.dart';
 
 class RouteGuard {

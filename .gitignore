@@ -1,4 +1,5 @@
 .DS_Store
+.env
 .idea/
 .vscode/
 
@@ -21,3 +22,5 @@ macos/Flutter/ephemeral/
 _VibeCore/
 _workspace/
 _workPace/
+_專案參考/
+

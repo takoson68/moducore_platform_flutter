@@ -1,3 +1,4 @@
+// File: lib/core/boot/boot.dart
 import '../container/container.dart';
 
 class BootResult {

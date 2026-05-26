@@ -1,3 +1,4 @@
+// File: lib/core/container/container.dart
 import '../api/api_client.dart';
 import '../api/api_config.dart';
 import '../stores/app_store.dart';

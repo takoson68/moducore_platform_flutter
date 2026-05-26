@@ -6,10 +6,7 @@ ROOT_DIR="$(cd -- "$(dirname "$0")" && pwd)"
 FLUTTER_BIN="$ROOT_DIR/.tool/flutter-sdk/flutter/bin"
 TARGET="${1:-macos}"
 
-# 優先：外部環境變數（手動指定）
 INPUT_PROJECT="${FLUTTER_PROJECT:-${Flutter_PROJECT:-}}"
-
-# 次要：.env（預設值）
 if [[ -f "$ROOT_DIR/.env" ]]; then
   # shellcheck disable=SC1091
   source "$ROOT_DIR/.env"
@@ -22,12 +19,29 @@ else
 fi
 
 if [[ -z "$SELECTED_PROJECT" ]]; then
-  echo "FLUTTER_PROJECT is not set. Please set Flutter_PROJECT in .env." >&2
+  echo "FLUTTER_PROJECT is not set. Please set FLUTTER_PROJECT in .env." >&2
   exit 1
 fi
 
-# 支援 project-a / project_a 兩種寫法
 SELECTED_PROJECT="${SELECTED_PROJECT//-/_}"
+PROJECT_ENTRY_FILE="lib/projects/${SELECTED_PROJECT}/index.dart"
+ACTIVE_TARGET=".dart_tool/main_active.dart"
+
+if [[ ! -f "$ROOT_DIR/$PROJECT_ENTRY_FILE" ]]; then
+  echo "Project entry not found: $PROJECT_ENTRY_FILE" >&2
+  exit 1
+fi
+
+mkdir -p "$ROOT_DIR/.dart_tool"
+cat > "$ROOT_DIR/$ACTIVE_TARGET" <<EOF_ACTIVE
+// GENERATED FILE - DO NOT EDIT.
+import 'package:moducore_platform_flutter/app_entry.dart';
+import 'package:moducore_platform_flutter/projects/${SELECTED_PROJECT}/index.dart' as project_entry;
+
+void main() {
+  runProjectApp(project_entry.bootstrapProject());
+}
+EOF_ACTIVE
 
 if [[ ! -x "$FLUTTER_BIN/flutter" ]]; then
   echo "Flutter SDK not found at $FLUTTER_BIN" >&2
@@ -39,15 +53,16 @@ if ! command -v expect >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "[watch] target=$TARGET project=$SELECTED_PROJECT"
-echo "[watch] using --dart-define=FLUTTER_PROJECT=$SELECTED_PROJECT"
-
-echo "[watch] note: changing .env requires restarting this script to switch project."
+echo "[watch] device=$TARGET project=$SELECTED_PROJECT"
+echo "[watch] entry=$PROJECT_ENTRY_FILE"
+echo "[watch] entrypoint=$ACTIVE_TARGET"
+echo "[watch] note: changing .env requires restarting this script."
 
 export PATH="$FLUTTER_BIN:$PATH"
 export ROOT_DIR
 export FLUTTER_BIN
 export TARGET
+export ACTIVE_TARGET
 export SELECTED_PROJECT
 
 expect <<'EXPECT_EOF'
@@ -55,6 +70,7 @@ set timeout 1
 set root [file normalize $env(ROOT_DIR)]
 set flutter_bin $env(FLUTTER_BIN)
 set target $env(TARGET)
+set active_target $env(ACTIVE_TARGET)
 set selected_project $env(SELECTED_PROJECT)
 
 log_user 1
@@ -98,7 +114,7 @@ proc snapshot {root} {
   return $data
 }
 
-spawn -noecho [file join $flutter_bin flutter] run -d $target --dart-define=FLUTTER_PROJECT=$selected_project
+spawn -noecho [file join $flutter_bin flutter] run --target $active_target --dart-define PROJECT_ID=$selected_project -d $target
 set ready 0
 set last_snapshot ""
 set reload_cooldown_until 0

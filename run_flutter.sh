@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT_DIR="$(cd -- "$(dirname "$0")" && pwd)"
 FLUTTER_BIN="$ROOT_DIR/.tool/flutter-sdk/flutter/bin"
 
-INPUT_PROJECT="${Flutter_PROJECT:-}"
+INPUT_PROJECT="${FLUTTER_PROJECT:-${Flutter_PROJECT:-}}"
 if [[ -f "$ROOT_DIR/.env" ]]; then
   # shellcheck disable=SC1091
   source "$ROOT_DIR/.env"
@@ -18,10 +18,29 @@ else
 fi
 
 if [[ -z "$SELECTED_PROJECT" ]]; then
-  echo "FLUTTER_PROJECT is not set. Please set Flutter_PROJECT in .env." >&2
+  echo "FLUTTER_PROJECT is not set. Please set FLUTTER_PROJECT in .env." >&2
   exit 1
 fi
+
 SELECTED_PROJECT="${SELECTED_PROJECT//-/_}"
+PROJECT_ENTRY_FILE="lib/projects/${SELECTED_PROJECT}/index.dart"
+ACTIVE_TARGET=".dart_tool/main_active.dart"
+
+if [[ ! -f "$ROOT_DIR/$PROJECT_ENTRY_FILE" ]]; then
+  echo "Project entry not found: $PROJECT_ENTRY_FILE" >&2
+  exit 1
+fi
+
+mkdir -p "$ROOT_DIR/.dart_tool"
+cat > "$ROOT_DIR/$ACTIVE_TARGET" <<EOF_ACTIVE
+// GENERATED FILE - DO NOT EDIT.
+import 'package:moducore_platform_flutter/app_entry.dart';
+import 'package:moducore_platform_flutter/projects/${SELECTED_PROJECT}/index.dart' as project_entry;
+
+void main() {
+  runProjectApp(project_entry.bootstrapProject());
+}
+EOF_ACTIVE
 
 export PATH="$FLUTTER_BIN:$PATH"
 
@@ -64,12 +83,12 @@ if [[ ! -x "$FLUTTER_BIN/flutter" ]]; then
   exit 1
 fi
 
-RUN_ARGS=()
+RUN_ARGS=(--target "$ACTIVE_TARGET" --dart-define "PROJECT_ID=$SELECTED_PROJECT")
 if [[ "$BUILD_MODE" == "release" ]]; then
   RUN_ARGS+=(--release)
 fi
 
-RUN_ARGS+=(--dart-define="FLUTTER_PROJECT=$SELECTED_PROJECT")
+echo "[run] project=$SELECTED_PROJECT entry=$PROJECT_ENTRY_FILE device=$TARGET"
 
 case "$TARGET" in
   macos)
