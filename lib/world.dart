@@ -158,4 +158,10 @@ class World {
         .resolve<LifecycleStore>('lifecycle_store')
         .setPhase(LifecyclePhase.resumed);
   }
+
+  static void markTerminating() {
+    container.registry
+        .resolve<LifecycleStore>('lifecycle_store')
+        .setPhase(LifecyclePhase.terminating);
+  }
 }

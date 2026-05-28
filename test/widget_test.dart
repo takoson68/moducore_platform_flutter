@@ -1,4 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moducore_platform_flutter/core/index.dart';
 import 'package:moducore_platform_flutter/app_entry.dart';
 import 'package:moducore_platform_flutter/projects/project_a/index.dart'
     as project_a;
@@ -20,5 +22,22 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Reports'), findsOneWidget);
+  });
+
+  testWidgets('Project app bridges Flutter lifecycle to world state', (
+    WidgetTester tester,
+  ) async {
+    final project = project_a.bootstrapProject();
+    await World.boot(projectId: project.id);
+    if (project is ProjectActivator) {
+      await (project as ProjectActivator).activate(World.container);
+    }
+    await tester.pumpWidget(ProjectApp(project: project));
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    expect(World.lifecyclePhase(), LifecyclePhase.background);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    expect(World.lifecyclePhase(), LifecyclePhase.resumed);
   });
 }

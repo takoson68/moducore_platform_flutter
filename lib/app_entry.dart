@@ -1,6 +1,7 @@
 // File: lib/app_entry.dart
 import 'package:flutter/material.dart';
 
+import 'core/index.dart';
 import 'projects/project_contract.dart';
 import 'router/index.dart';
 import 'world.dart';
@@ -26,11 +27,13 @@ class ProjectApp extends StatelessWidget {
       registry: World.container.registry,
     ).buildRoutes();
 
-    return MaterialApp(
-      title: 'Moducore Platform - ${project.id}',
-      theme: project.buildTheme(),
-      routes: routes,
-      home: project.buildLayoutRoot(),
+    return WorldLifecycleObserver(
+      child: MaterialApp(
+        title: 'Moducore Platform - ${project.id}',
+        theme: project.buildTheme(),
+        routes: routes,
+        home: project.buildLayoutRoot(),
+      ),
     );
   }
 }
