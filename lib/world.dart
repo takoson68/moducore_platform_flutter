@@ -106,6 +106,26 @@ class World {
     return container.registry.keys();
   }
 
+  static T capability<T extends Object>(String key) {
+    return container.registry.resolve<T>(key);
+  }
+
+  static ApiContract api() {
+    return capability<ApiContract>('api_contract');
+  }
+
+  static AuthContract auth() {
+    return capability<AuthContract>('auth_contract');
+  }
+
+  static EventBusContract eventBus() {
+    return capability<EventBusContract>('event_bus_contract');
+  }
+
+  static StorageContract storage() {
+    return capability<StorageContract>('storage_contract');
+  }
+
   static WorldContextSnapshot contextSnapshot() {
     final WorldContextSnapshot? context = _context;
     if (context == null) {

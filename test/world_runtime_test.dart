@@ -55,4 +55,16 @@ void main() {
     expect(afterAuthStore.isLoggedIn, isFalse);
     expect(World.lifecyclePhase(), LifecyclePhase.running);
   });
+
+  test('World exposes typed capability contracts', () async {
+    await World.boot(projectId: 'test_project');
+
+    expect(World.api(), isA<ApiContract>());
+    expect(World.auth(), isA<AuthContract>());
+    expect(World.eventBus(), isA<EventBusContract>());
+    expect(World.storage(), isA<StorageContract>());
+
+    World.storage().set('capability-check', 'ok');
+    expect(World.storage().get('capability-check'), 'ok');
+  });
 }

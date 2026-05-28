@@ -50,8 +50,8 @@ class ProjectARegister {
 
   List<ProjectPageProjection> activate(AppContainer container) {
     final List<ModuleDescriptor> modules = collectProjectAModules();
-    final AuthStore authStore = container.registry.resolve<AuthStore>(
-      'auth_store',
+    final AuthContract auth = container.registry.resolve<AuthContract>(
+      'auth_contract',
     );
 
     final List<DiscoveredModule> discovered = modules
@@ -68,7 +68,7 @@ class ProjectARegister {
     final List<String> visibleIds = resolveVisibleModuleIds(
       discovered: discovered,
       declaredModuleIds: declaredIds,
-      isAuthenticated: authStore.isLoggedIn,
+      isAuthenticated: auth.isLoggedIn,
     );
 
     container.registry

@@ -43,11 +43,15 @@ void main() {
 
     expect(container.registry.has('event_bus'), isTrue);
     expect(container.registry.has('storage_service'), isTrue);
+    expect(container.registry.has('event_bus_contract'), isTrue);
+    expect(container.registry.has('storage_contract'), isTrue);
+    expect(container.registry.has('auth_contract'), isTrue);
+    expect(container.registry.has('api_contract'), isTrue);
 
-    final EventBusService eventBus = container.registry
-        .resolve<EventBusService>('event_bus');
-    final StorageService storage = container.registry.resolve<StorageService>(
-      'storage_service',
+    final EventBusContract eventBus = container.registry
+        .resolve<EventBusContract>('event_bus_contract');
+    final StorageContract storage = container.registry.resolve<StorageContract>(
+      'storage_contract',
     );
 
     storage.set('k', 'v');
