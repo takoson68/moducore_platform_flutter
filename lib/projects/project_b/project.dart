@@ -1,7 +1,6 @@
 // File: lib/projects/project_b/project.dart
 import 'package:flutter/material.dart';
 
-import '../../world.dart';
 import '../project_contract.dart';
 import 'layout/index.dart' as layout;
 import 'modules/home/index.dart';
@@ -12,7 +11,7 @@ class _Project implements ProjectContract {
   static const HomeModule _homeModule = HomeModule();
 
   @override
-  String get id => World.projectId();
+  String get id => 'project_b';
 
   @override
   ThemeData buildTheme() => layout.buildProjectTheme();

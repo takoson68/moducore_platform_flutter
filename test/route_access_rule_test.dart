@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moducore_platform_flutter/core/index.dart';
-import 'package:moducore_platform_flutter/projects/project_a/modules/module_descriptor.dart';
-import 'package:moducore_platform_flutter/projects/project_a/register.dart';
+import 'package:moducore_platform_flutter/projects/module_setup.dart';
 
 void main() {
   test('route access rule rejects public=true auth=false', () {
     final ServiceRegistry registry = ServiceRegistry();
-    final ModuleRegisterFacade facade = ModuleRegisterFacade(registry: registry);
+    final ModuleRegisterFacade facade = ModuleRegisterFacade(
+      registry: registry,
+    );
 
     final List<ModuleRouteDescriptor> routes = <ModuleRouteDescriptor>[
       ModuleRouteDescriptor(
@@ -17,15 +18,14 @@ void main() {
       ),
     ];
 
-    expect(
-      () => facade.routes(routes),
-      throwsA(isA<StateError>()),
-    );
+    expect(() => facade.routes(routes), throwsA(isA<StateError>()));
   });
 
   test('route access rule skips disabled route', () {
     final ServiceRegistry registry = ServiceRegistry();
-    final ModuleRegisterFacade facade = ModuleRegisterFacade(registry: registry);
+    final ModuleRegisterFacade facade = ModuleRegisterFacade(
+      registry: registry,
+    );
 
     final List<ModuleRouteDescriptor> routes = <ModuleRouteDescriptor>[
       ModuleRouteDescriptor(
@@ -42,15 +42,17 @@ void main() {
 
     facade.routes(routes);
 
-    final List<ModuleRouteDescriptor> bucket =
-        registry.resolve<List<ModuleRouteDescriptor>>('module_routes_bucket');
+    final List<ModuleRouteDescriptor> bucket = registry
+        .resolve<List<ModuleRouteDescriptor>>('module_routes_bucket');
     expect(bucket.length, 1);
     expect(bucket.first.path, 'ok');
   });
 
   test('route access rule accepts auth-only route', () {
     final ServiceRegistry registry = ServiceRegistry();
-    final ModuleRegisterFacade facade = ModuleRegisterFacade(registry: registry);
+    final ModuleRegisterFacade facade = ModuleRegisterFacade(
+      registry: registry,
+    );
 
     facade.routes(<ModuleRouteDescriptor>[
       ModuleRouteDescriptor(
@@ -60,15 +62,17 @@ void main() {
       ),
     ]);
 
-    final List<ModuleRouteDescriptor> bucket =
-        registry.resolve<List<ModuleRouteDescriptor>>('module_routes_bucket');
+    final List<ModuleRouteDescriptor> bucket = registry
+        .resolve<List<ModuleRouteDescriptor>>('module_routes_bucket');
     expect(bucket.length, 1);
     expect(bucket.first.path, 'secure');
   });
 
   test('ui slot and store registration still works', () {
     final ServiceRegistry registry = ServiceRegistry();
-    final ModuleRegisterFacade facade = ModuleRegisterFacade(registry: registry);
+    final ModuleRegisterFacade facade = ModuleRegisterFacade(
+      registry: registry,
+    );
 
     facade.store('demo_store', () => <String, Object>{'ok': true});
     facade.uiSlot(
@@ -79,8 +83,8 @@ void main() {
     );
 
     final Object demoStore = registry.resolve<Object>('demo_store');
-    final List<ModuleUiSlotDescriptor> uiSlots =
-        registry.resolve<List<ModuleUiSlotDescriptor>>('module_ui_slot_bucket');
+    final List<ModuleUiSlotDescriptor> uiSlots = registry
+        .resolve<List<ModuleUiSlotDescriptor>>('module_ui_slot_bucket');
 
     expect((demoStore as Map<String, Object>)['ok'], isTrue);
     expect(uiSlots.length, 1);

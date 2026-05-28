@@ -18,10 +18,7 @@ class NavProjectionEntry {
 }
 
 class NavProjectionResult {
-  const NavProjectionResult({
-    required this.topbar,
-    required this.sidebar,
-  });
+  const NavProjectionResult({required this.topbar, required this.sidebar});
 
   final List<NavProjectionEntry> topbar;
   final List<NavProjectionEntry> sidebar;

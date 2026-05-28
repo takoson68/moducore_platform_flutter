@@ -10,19 +10,19 @@ class ReportsModule {
   String get label => 'Reports';
 
   ModuleDescriptor get descriptor => ModuleDescriptor(
-        id: id,
-        label: label,
-        pageBuilder: () => const ReportsPage(),
-        setup: ModuleSetup(
-          routes: <ModuleRouteDescriptor>[
-            ModuleRouteDescriptor(
-              path: id,
-              label: label,
-              area: 'sidebar',
-              order: 30,
-              access: const ModuleAccess(public: true, auth: true),
-            ),
-          ],
+    id: id,
+    label: label,
+    pageBuilder: () => const ReportsPage(),
+    setup: ModuleSetup(
+      routes: <ModuleRouteDescriptor>[
+        ModuleRouteDescriptor(
+          path: id,
+          label: label,
+          area: 'sidebar',
+          order: 30,
+          access: const ModuleAccess(public: true, auth: true),
         ),
-      );
+      ],
+    ),
+  );
 }

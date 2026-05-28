@@ -44,10 +44,11 @@ void main() {
     expect(container.registry.has('event_bus'), isTrue);
     expect(container.registry.has('storage_service'), isTrue);
 
-    final EventBusService eventBus =
-        container.registry.resolve<EventBusService>('event_bus');
-    final StorageService storage =
-        container.registry.resolve<StorageService>('storage_service');
+    final EventBusService eventBus = container.registry
+        .resolve<EventBusService>('event_bus');
+    final StorageService storage = container.registry.resolve<StorageService>(
+      'storage_service',
+    );
 
     storage.set('k', 'v');
     expect(storage.get('k'), 'v');

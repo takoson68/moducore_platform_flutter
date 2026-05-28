@@ -1,5 +1,3 @@
-// File: lib/world.dart
-import 'project_build_config.dart';
 import 'core/index.dart';
 
 class WorldContextSnapshot {
@@ -37,6 +35,7 @@ class World {
   static bool _started = false;
   static Future<void>? _booting;
   static WorldContextSnapshot? _context;
+  static String? _projectId;
 
   static AppContainer get container {
     final AppContainer? current = _container;
@@ -48,7 +47,7 @@ class World {
 
   static bool get isStarted => _started;
 
-  static Future<void> boot() {
+  static Future<void> boot({required String projectId}) {
     if (_started) {
       return Future<void>.value();
     }
@@ -59,11 +58,12 @@ class World {
 
     _booting = () async {
       final AppBoot appBoot = AppBoot();
-      final BootResult result = await appBoot.start();
+      _projectId = projectId;
+      final BootResult result = await appBoot.start(projectId: projectId);
       _container = result.container;
       _started = true;
       _context = WorldContextSnapshot(
-        projectId: projectId(),
+        projectId: World.projectId(),
         lifecycle: lifecyclePhase(),
         activeModules: activeModules(),
         bootedAt: DateTime.now().toUtc(),
@@ -75,10 +75,17 @@ class World {
   }
 
   static String projectId() {
-    if (_container == null) {
-      return kProjectId;
+    final AppContainer? current = _container;
+    if (current == null) {
+      final String? selected = _projectId;
+      if (selected == null || selected.isEmpty) {
+        throw StateError(
+          'World project id unavailable. Call World.boot(projectId: ...) first.',
+        );
+      }
+      return selected;
     }
-    return container.registry.resolve<String>('project_id');
+    return current.registry.resolve<String>('project_id');
   }
 
   static LifecyclePhase lifecyclePhase() {
@@ -86,7 +93,9 @@ class World {
   }
 
   static List<String> activeModules() {
-    return container.registry.resolve<ModuleStore>('module_store').activeModuleIds;
+    return container.registry
+        .resolve<ModuleStore>('module_store')
+        .activeModuleIds;
   }
 
   static bool hasService(String key) {
@@ -111,13 +120,20 @@ class World {
 
   static Future<void> resetWorld() async {
     if (!_started || _container == null) {
-      return boot();
+      final String? selected = _projectId;
+      if (selected == null || selected.isEmpty) {
+        throw StateError(
+          'World project id unavailable. Call World.boot(projectId: ...) first.',
+        );
+      }
+      return boot(projectId: selected);
     }
 
+    final String currentProjectId = projectId();
     final AppContainer current = container;
     current.registry
         .resolve<LifecycleStore>('lifecycle_store')
-        .setPhase(LifecyclePhase.booting);
+        .setPhase(LifecyclePhase.terminating);
     current.registry.resolve<ModuleStore>('module_store').clearAll();
     current.registry.resolve<AuthStore>('auth_store').resetUserContext();
     current.registry.resolve<AppStore>('app_store').reset();
@@ -128,6 +144,18 @@ class World {
     _booting = null;
     _context = null;
 
-    await boot();
+    await boot(projectId: currentProjectId);
+  }
+
+  static void markBackground() {
+    container.registry
+        .resolve<LifecycleStore>('lifecycle_store')
+        .setPhase(LifecyclePhase.background);
+  }
+
+  static void markResumed() {
+    container.registry
+        .resolve<LifecycleStore>('lifecycle_store')
+        .setPhase(LifecyclePhase.resumed);
   }
 }

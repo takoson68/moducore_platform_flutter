@@ -1,5 +1,12 @@
 // File: lib/core/stores/lifecycle_store.dart
-enum LifecyclePhase { booting, ready }
+enum LifecyclePhase {
+  booting,
+  activating,
+  running,
+  background,
+  resumed,
+  terminating,
+}
 
 class LifecycleStore {
   LifecyclePhase _phase = LifecyclePhase.booting;

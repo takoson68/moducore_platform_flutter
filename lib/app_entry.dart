@@ -6,7 +6,10 @@ import 'world.dart';
 
 Future<void> runProjectApp(ProjectContract project) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await World.boot();
+  await World.boot(projectId: project.id);
+  if (project is ProjectActivator) {
+    await (project as ProjectActivator).activate(World.container);
+  }
 
   runApp(ProjectApp(project: project));
 }

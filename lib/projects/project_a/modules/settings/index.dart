@@ -10,19 +10,19 @@ class SettingsModule {
   String get label => 'Settings';
 
   ModuleDescriptor get descriptor => ModuleDescriptor(
-        id: id,
-        label: label,
-        pageBuilder: () => const SettingsPage(),
-        setup: ModuleSetup(
-          routes: <ModuleRouteDescriptor>[
-            ModuleRouteDescriptor(
-              path: id,
-              label: label,
-              area: 'sidebar',
-              order: 20,
-              access: const ModuleAccess(public: true, auth: true),
-            ),
-          ],
+    id: id,
+    label: label,
+    pageBuilder: () => const SettingsPage(),
+    setup: ModuleSetup(
+      routes: <ModuleRouteDescriptor>[
+        ModuleRouteDescriptor(
+          path: id,
+          label: label,
+          area: 'sidebar',
+          order: 20,
+          access: const ModuleAccess(public: true, auth: true),
         ),
-      );
+      ],
+    ),
+  );
 }

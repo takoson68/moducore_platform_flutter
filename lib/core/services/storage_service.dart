@@ -1,23 +1,30 @@
 // File: lib/core/services/storage_service.dart
-class StorageService {
+import '../contracts/index.dart';
+
+class StorageService implements StorageContract {
   final Map<String, Object?> _memory = <String, Object?>{};
 
+  @override
   Object? get(String key) {
     return _memory[key];
   }
 
+  @override
   void set(String key, Object? value) {
     _memory[key] = value;
   }
 
+  @override
   bool contains(String key) {
     return _memory.containsKey(key);
   }
 
+  @override
   void remove(String key) {
     _memory.remove(key);
   }
 
+  @override
   void clear() {
     _memory.clear();
   }

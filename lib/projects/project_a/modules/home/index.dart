@@ -10,19 +10,19 @@ class HomeModule {
   String get label => 'Home';
 
   ModuleDescriptor get descriptor => ModuleDescriptor(
-        id: id,
-        label: label,
-        pageBuilder: () => const HomePage(),
-        setup: ModuleSetup(
-          routes: <ModuleRouteDescriptor>[
-            ModuleRouteDescriptor(
-              path: id,
-              label: label,
-              area: 'sidebar',
-              order: 10,
-              access: const ModuleAccess(public: true, auth: true),
-            ),
-          ],
+    id: id,
+    label: label,
+    pageBuilder: () => const HomePage(),
+    setup: ModuleSetup(
+      routes: <ModuleRouteDescriptor>[
+        ModuleRouteDescriptor(
+          path: id,
+          label: label,
+          area: 'sidebar',
+          order: 10,
+          access: const ModuleAccess(public: true, auth: true),
         ),
-      );
+      ],
+    ),
+  );
 }

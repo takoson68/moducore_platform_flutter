@@ -1,18 +1,21 @@
-// File: lib/core/services/event_bus_service.dart
-typedef EventHandler = void Function(Object? payload);
+import '../contracts/index.dart';
 
-class EventBusService {
+class EventBusService implements EventBusContract {
   final Map<String, List<EventHandler>> _listeners =
       <String, List<EventHandler>>{};
 
+  @override
   void on(String event, EventHandler handler) {
-    final List<EventHandler> handlers =
-        _listeners.putIfAbsent(event, () => <EventHandler>[]);
+    final List<EventHandler> handlers = _listeners.putIfAbsent(
+      event,
+      () => <EventHandler>[],
+    );
     if (!handlers.contains(handler)) {
       handlers.add(handler);
     }
   }
 
+  @override
   void off(String event, EventHandler handler) {
     final List<EventHandler>? handlers = _listeners[event];
     if (handlers == null) {
@@ -24,6 +27,7 @@ class EventBusService {
     }
   }
 
+  @override
   void emit(String event, {Object? payload}) {
     final List<EventHandler>? handlers = _listeners[event];
     if (handlers == null || handlers.isEmpty) {
