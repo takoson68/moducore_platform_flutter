@@ -1,7 +1,7 @@
 // File: lib/projects/project_a/layout/layout_root.dart
 import 'package:flutter/material.dart';
 
-import '../register.dart';
+import '../../project_assembly.dart';
 import 'app_shell.dart';
 
 class LayoutRoot extends StatefulWidget {

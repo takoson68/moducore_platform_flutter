@@ -1,2 +1,2 @@
-// File: lib/projects/project_a/modules/home/models/index.dart
+// File: lib/projects/_template/modules/home/models/index.dart
 export 'todo_model.dart';

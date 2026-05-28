@@ -1,4 +1,4 @@
-// File: lib/projects/project_a/modules/home/router/routes.dart
+// File: lib/projects/_template/modules/home/router/routes.dart
 import 'package:flutter/widgets.dart';
 
 import '../pages/index.dart';

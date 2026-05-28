@@ -1,4 +1,4 @@
-// File: lib/projects/project_a/modules/home/pages/home_page.dart
+// File: lib/projects/_template/modules/home/pages/home_page.dart
 import 'package:flutter/material.dart';
 
 import '../widgets/index.dart';
@@ -8,6 +8,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: AppHeader(title: 'Project A Home 啊啊！！啊啊'));
+    return const Center(child: AppHeader(title: 'Template Home'));
   }
 }

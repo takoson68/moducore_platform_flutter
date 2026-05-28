@@ -1,4 +1,4 @@
-// File: lib/projects/project_a/layout/theme.dart
+// File: lib/projects/_template/layout/theme.dart
 import 'package:flutter/material.dart';
 
 ThemeData buildProjectTheme() {

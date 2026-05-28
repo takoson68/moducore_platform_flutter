@@ -1,28 +1,34 @@
 // File: lib/projects/project_b/project.dart
 import 'package:flutter/material.dart';
 
+import '../../core/index.dart';
+import '../project_assembly.dart';
 import '../project_contract.dart';
-import 'layout/index.dart' as layout;
-import 'modules/home/index.dart';
+import 'layout/layout_root.dart';
+import 'layout/theme.dart';
+import 'register.dart';
 
-class _Project implements ProjectContract {
-  const _Project();
+class _Project implements ProjectContract, ProjectActivator {
+  _Project();
 
-  static const HomeModule _homeModule = HomeModule();
+  static const ProjectBRegister _register = ProjectBRegister();
+  List<ProjectPageProjection> _pages = <ProjectPageProjection>[];
 
   @override
   String get id => 'project_b';
 
   @override
-  ThemeData buildTheme() => layout.buildProjectTheme();
+  Future<void> activate(AppContainer container) async {
+    _pages = _register.activate(container);
+  }
+
+  @override
+  ThemeData buildTheme() => buildProjectTheme();
 
   @override
   Widget buildLayoutRoot() {
-    return layout.LayoutRoot(
-      projectTitle: 'Project: $id',
-      child: _homeModule.buildHomePage(),
-    );
+    return LayoutRoot(projectTitle: 'Project: $id', pages: _pages);
   }
 }
 
-ProjectContract bootstrapProject() => const _Project();
+ProjectContract bootstrapProject() => _Project();

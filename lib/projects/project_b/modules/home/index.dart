@@ -1,12 +1,28 @@
-// File: lib/projects/project_b/modules/home/index.dart
-import 'package:flutter/widgets.dart';
-
+import '../../../../core/index.dart';
 import 'pages/index.dart';
+import '../module_descriptor.dart';
 
 class HomeModule {
   const HomeModule();
 
   String get id => 'home';
+  String get label => 'Home';
 
-  Widget buildHomePage() => const HomePage();
+  ModuleDescriptor get descriptor => ModuleDescriptor(
+    id: id,
+    label: label,
+    pageBuilder: () => const HomePage(),
+    setup: ModuleSetup(
+      routes: <ModuleRouteDescriptor>[
+        ModuleRouteDescriptor(
+          path: id,
+          label: label,
+          builder: (_) => const HomePage(),
+          area: 'sidebar',
+          order: 10,
+          access: const ModuleAccess(public: true, auth: true),
+        ),
+      ],
+    ),
+  );
 }

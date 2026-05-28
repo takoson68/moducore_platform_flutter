@@ -1,9 +1,11 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moducore_platform_flutter/core/index.dart';
 import 'package:moducore_platform_flutter/app_entry.dart';
 import 'package:moducore_platform_flutter/projects/project_a/index.dart'
     as project_a;
+import 'package:moducore_platform_flutter/projects/project_b/index.dart'
+    as project_b;
 import 'package:moducore_platform_flutter/projects/project_contract.dart';
 import 'package:moducore_platform_flutter/world.dart';
 
@@ -39,5 +41,29 @@ void main() {
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     expect(World.lifecyclePhase(), LifecyclePhase.resumed);
+  });
+
+  testWidgets('Project B scaffold renders through project assembly', (
+    WidgetTester tester,
+  ) async {
+    final project = project_b.bootstrapProject();
+    final AppContainer container = AppContainer.buildDefault(
+      projectId: project.id,
+    );
+    if (project is ProjectActivator) {
+      await (project as ProjectActivator).activate(container);
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        title: project.id,
+        theme: project.buildTheme(),
+        home: project.buildLayoutRoot(),
+      ),
+    );
+
+    expect(find.textContaining('Project: project_b'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Project B Home'), findsOneWidget);
   });
 }

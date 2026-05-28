@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/index.dart';
+import '../project_assembly.dart';
 import '../project_contract.dart';
 import 'layout/layout_root.dart';
 import 'layout/theme.dart';

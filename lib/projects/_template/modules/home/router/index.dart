@@ -1,2 +1,2 @@
-// File: lib/projects/project_a/modules/home/router/index.dart
+// File: lib/projects/_template/modules/home/router/index.dart
 export 'routes.dart';

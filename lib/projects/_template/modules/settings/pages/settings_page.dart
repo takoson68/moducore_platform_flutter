@@ -1,4 +1,4 @@
-// File: lib/projects/project_a/modules/settings/pages/settings_page.dart
+// File: lib/projects/_template/modules/settings/pages/settings_page.dart
 import 'package:flutter/material.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -7,7 +7,7 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text('Project A Settings', style: TextStyle(fontSize: 20)),
+      child: Text('Template Settings', style: TextStyle(fontSize: 20)),
     );
   }
 }

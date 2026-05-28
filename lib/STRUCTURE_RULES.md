@@ -11,7 +11,9 @@
 
 ## 2. 專案層規則
 
-- `lib/projects/project_a/`、`lib/projects/project_b/` 對外只暴露 `project.dart`。
+- `lib/projects/<project>/` 對外入口為 `index.dart`。
+- `lib/main_<project>.dart` 只能 import 對應 `lib/projects/<project>/index.dart`。
+- `lib/projects/<project>/register.dart` 負責將 project modules 交給共用 assembly。
 - `lib/projects/<project>/modules/<module>/` 為模組單位。
 - module 內 `pages/widgets/services/models/router` 各子層需有 `index.dart`。
 
@@ -33,6 +35,7 @@
 ## 5. 啟動規則
 
 - 專案選擇來源只允許 `FLUTTER_PROJECT`（由 `.env` 或外部環境傳入）。
+- 啟動 target 必須是 `lib/main_<project>.dart`。
 - 平台核心 (`core` / `world`) 不得持有專案裁決邏輯。
 
 ## 6. 變更規則
