@@ -1,4 +1,5 @@
 // File: lib/projects/project_a/modules/reports/index.dart
+
 import '../../../../core/index.dart';
 import '../module_descriptor.dart';
 import 'pages/index.dart';

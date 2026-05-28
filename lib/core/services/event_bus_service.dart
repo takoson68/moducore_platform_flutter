@@ -1,3 +1,5 @@
+// File: lib/core/services/event_bus_service.dart
+
 import '../contracts/index.dart';
 
 class EventBusService implements EventBusContract {

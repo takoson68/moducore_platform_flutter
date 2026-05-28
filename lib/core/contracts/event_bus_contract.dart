@@ -1,3 +1,5 @@
+// File: lib/core/contracts/event_bus_contract.dart
+
 typedef EventHandler = void Function(Object? payload);
 
 abstract interface class EventBusContract {

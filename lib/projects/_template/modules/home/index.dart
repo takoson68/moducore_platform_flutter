@@ -1,3 +1,5 @@
+// File: lib/projects/_template/modules/home/index.dart
+
 import '../../../../core/index.dart';
 import 'pages/index.dart';
 import '../module_descriptor.dart';

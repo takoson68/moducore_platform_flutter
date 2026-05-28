@@ -1,3 +1,5 @@
+// File: lib/world.dart
+
 import 'core/index.dart';
 
 class WorldContextSnapshot {

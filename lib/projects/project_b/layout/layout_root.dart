@@ -1,4 +1,5 @@
 // File: lib/projects/project_b/layout/layout_root.dart
+
 import 'package:flutter/material.dart';
 
 import '../../project_assembly.dart';

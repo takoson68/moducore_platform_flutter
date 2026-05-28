@@ -1,4 +1,5 @@
 // File: lib/projects/_template/layout/app_shell.dart
+
 import 'package:flutter/material.dart';
 
 class AppShell extends StatelessWidget {

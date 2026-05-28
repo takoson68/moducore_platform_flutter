@@ -1,4 +1,5 @@
 // File: lib/projects/project_a/modules/home/pages/home_page.dart
+
 import 'package:flutter/material.dart';
 
 import '../widgets/index.dart';

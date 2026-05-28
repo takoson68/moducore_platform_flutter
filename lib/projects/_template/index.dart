@@ -1,3 +1,5 @@
+// File: lib/projects/_template/index.dart
+
 import 'package:flutter/material.dart';
 
 import '../../core/index.dart';

@@ -1,4 +1,5 @@
 // File: lib/core/visibility/module_visibility.dart
+
 class ModuleAccess {
   const ModuleAccess({required this.public, required this.auth});
 

@@ -1,4 +1,5 @@
 // File: lib/projects/_template/modules/settings/pages/settings_page.dart
+
 import 'package:flutter/material.dart';
 
 class SettingsPage extends StatelessWidget {

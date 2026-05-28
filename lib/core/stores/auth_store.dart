@@ -1,4 +1,5 @@
 // File: lib/core/stores/auth_store.dart
+
 import '../contracts/index.dart';
 
 class AuthStore implements AuthContract {

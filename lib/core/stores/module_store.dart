@@ -1,4 +1,5 @@
 // File: lib/core/stores/module_store.dart
+
 class ModuleStore {
   List<String> _activeModuleIds = <String>[];
 

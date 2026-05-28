@@ -1,4 +1,5 @@
 // File: lib/projects/project_a/register.dart
+
 import '../../core/index.dart';
 import '../project_assembly.dart';
 import 'modules/index.dart';

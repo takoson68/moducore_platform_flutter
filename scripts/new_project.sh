@@ -42,6 +42,8 @@ cp -R "$TEMPLATE_DIR/." "$TARGET_DIR/"
 perl -0777 -i -pe "s/String get id => '_template';/String get id => '$PROJECT_ID';/g" "$TARGET_DIR/index.dart"
 
 cat > "$ENTRYPOINT_FILE" <<EOF_ENTRYPOINT
+// File: lib/main_${PROJECT_ID}.dart
+
 import 'app_entry.dart';
 import 'projects/$PROJECT_ID/index.dart' as project_entry;
 

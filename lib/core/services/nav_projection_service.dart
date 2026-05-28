@@ -1,4 +1,5 @@
 // File: lib/core/services/nav_projection_service.dart
+
 class NavProjectionEntry {
   const NavProjectionEntry({
     required this.path,

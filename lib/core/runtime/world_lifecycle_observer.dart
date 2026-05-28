@@ -1,3 +1,5 @@
+// File: lib/core/runtime/world_lifecycle_observer.dart
+
 import 'package:flutter/widgets.dart';
 
 import '../../world.dart';

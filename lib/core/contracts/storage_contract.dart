@@ -1,3 +1,5 @@
+// File: lib/core/contracts/storage_contract.dart
+
 abstract interface class StorageContract {
   Object? get(String key);
 

@@ -1,4 +1,5 @@
 // File: lib/projects/project_contract.dart
+
 import 'package:flutter/material.dart';
 
 import '../core/index.dart';

@@ -1,3 +1,5 @@
+// File: lib/projects/project_assembly.dart
+
 import 'package:flutter/widgets.dart';
 
 import '../core/index.dart';

@@ -1,3 +1,5 @@
+// File: lib/core/boot/boot.dart
+
 import '../container/container.dart';
 import '../stores/lifecycle_store.dart';
 

@@ -1,4 +1,5 @@
 // File: lib/core/utils/logger.dart
+
 class Logger {
   void info(String message) {
     // ignore: avoid_print

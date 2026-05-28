@@ -1,4 +1,5 @@
 // File: lib/core/stores/lifecycle_store.dart
+
 enum LifecyclePhase {
   booting,
   activating,

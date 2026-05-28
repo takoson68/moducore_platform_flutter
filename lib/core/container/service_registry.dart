@@ -1,4 +1,5 @@
 // File: lib/core/container/service_registry.dart
+
 class ServiceRegistry {
   final Map<String, Object> _services = <String, Object>{};
 

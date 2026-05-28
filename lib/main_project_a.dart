@@ -1,3 +1,5 @@
+// File: lib/main_project_a.dart
+
 import 'app_entry.dart';
 import 'projects/project_a/index.dart' as project_entry;
 

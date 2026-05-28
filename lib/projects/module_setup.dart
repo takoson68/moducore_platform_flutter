@@ -1,3 +1,5 @@
+// File: lib/projects/module_setup.dart
+
 import 'package:flutter/widgets.dart';
 
 import '../core/index.dart';

@@ -1,4 +1,5 @@
 // File: lib/core/boot/app_boot.dart
+
 import '../stores/app_store.dart';
 import '../stores/lifecycle_store.dart';
 import '../utils/logger.dart';

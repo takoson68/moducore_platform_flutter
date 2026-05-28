@@ -1,4 +1,5 @@
 // File: lib/projects/project_a/modules/home/widgets/app_header.dart
+
 import 'package:flutter/material.dart';
 
 class AppHeader extends StatelessWidget {
