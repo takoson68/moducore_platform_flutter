@@ -24,7 +24,13 @@ class _LayoutRootState extends State<LayoutRoot> {
 
   @override
   Widget build(BuildContext context) {
-    final ProjectPageProjection currentPage = widget.pages[_currentPageIndex];
+    final bool hasPages = widget.pages.isNotEmpty;
+    final int currentPageIndex = hasPages
+        ? _currentPageIndex.clamp(0, widget.pages.length - 1)
+        : 0;
+    final ProjectPageProjection? currentPage = hasPages
+        ? widget.pages[currentPageIndex]
+        : null;
 
     return AppShell(
       child: Column(
@@ -35,23 +41,26 @@ class _LayoutRootState extends State<LayoutRoot> {
             style: Theme.of(context).textTheme.headlineMedium,
           ),
           const SizedBox(height: 16),
-          SegmentedButton<int>(
-            segments: <ButtonSegment<int>>[
-              for (int i = 0; i < widget.pages.length; i++)
-                ButtonSegment<int>(
-                  value: i,
-                  label: Text(widget.pages[i].label),
-                ),
-            ],
-            selected: <int>{_currentPageIndex},
-            onSelectionChanged: (Set<int> selected) {
-              setState(() {
-                _currentPageIndex = selected.first;
-              });
-            },
-          ),
+          if (hasPages)
+            SegmentedButton<int>(
+              segments: <ButtonSegment<int>>[
+                for (int i = 0; i < widget.pages.length; i++)
+                  ButtonSegment<int>(
+                    value: i,
+                    label: Text(widget.pages[i].label),
+                  ),
+              ],
+              selected: <int>{currentPageIndex},
+              onSelectionChanged: (Set<int> selected) {
+                setState(() {
+                  _currentPageIndex = selected.first;
+                });
+              },
+            )
+          else
+            const Text('No active modules.'),
           const SizedBox(height: 20),
-          Expanded(child: currentPage.page),
+          Expanded(child: currentPage?.page ?? const SizedBox.shrink()),
         ],
       ),
     );

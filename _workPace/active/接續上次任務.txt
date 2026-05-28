@@ -1,0 +1,64 @@
+接續上次任務指令
+
+請先依世界入口重新校準：
+1. 閱讀 `_VibeCore/AI_PROJECT_ENTRY.md`
+2. 依其導引完成 RootIndex / world / Flutter profile 必讀文件
+3. 最後閱讀 `lib/projects/架構規則整理_專案參考對齊.md`
+
+目前進度摘要：
+- Flutter Runtime 小閉環 M0-M6 已完成。
+- 已新增獨立 DineCore Project：`lib/projects/dineCore/`，未改寫 `project_a`。
+- DineCore 啟動入口為 `lib/main_dineCore.dart`。
+- 切換專案方式：在 `.env` 設定 `FLUTTER_PROJECT=dineCore`，或單次執行 `FLUTTER_PROJECT=dineCore ./run_flutter.sh macos`。
+- DineCore 移植計劃位於 `lib/projects/dineCore/dineCore 移植計劃執行書.md`。
+
+已完成里程碑：
+- D0：Project Scaffold 建立
+- D1：DineCore Module Map 對齊
+- D2：DineCore Layout Shell
+- D3：顧客端第一條 mock 業務閉環
+
+DineCore 目前可跑的顧客端流程：
+`entry -> menu -> cart -> checkout -> order_tracker`
+
+目前實作重點：
+- `lib/projects/dineCore/services/guest_ordering_flow.dart`
+  - DineCore project-level mock flow 邊界
+  - 顧客端 modules 透過 `DineCoreGuestFlowScope` 使用它
+  - 避免顧客端 modules 互相直接讀寫內部狀態
+- `lib/projects/dineCore/layout/layout_root.dart`
+  - 顧客端 / 商家端分組導航
+  - Layout 只使用 activation 後的 pages，不裁決 module visibility
+- `lib/projects/dineCore/modules/`
+  - 已建立完整 DineCore module map
+  - 顧客端五個 modules 已有可操作 mock pages
+  - 商家端 modules 仍是 placeholder
+
+最新驗證結果：
+- `flutter analyze` 通過
+- `flutter test` 通過，目前 20 tests
+- `flutter build macos --debug --target lib/main_dineCore.dart` 通過
+
+下一步請執行：
+1. 閱讀 `lib/projects/dineCore/dineCore 移植計劃執行書.md`
+2. 從 D4 開始：商家端工作台第一版
+3. 目標：讓 `staff_auth`、`counter`、`kitchen`、`dashboard` 讀取 D3 產生的 mock order 投影
+4. 注意：商家端不得直接讀顧客端 module store，資料仍需經 DineCore project-level flow / contract 邊界取得
+
+D4 建議拆法：
+- `staff_auth`：建立員工登入 placeholder 狀態，可先用 mock session
+- `counter`：顯示 D3 送出的 mock order 摘要與明細
+- `kitchen`：顯示待製作餐點清單
+- `dashboard`：顯示今日 mock 訂單數、金額、品項數
+- 補 widget test：先完成顧客端送單，再切到商家端頁面確認 mock order 投影可見
+
+工作規則提醒：
+- 不要把 DineCore 業務邏輯放進 `core/`
+- 不要新增中央 `ProjectRegistry`
+- 不要在 runtime UI 切換 project
+- 不要把 Vue 技術細節原樣搬到 Flutter
+- Layout 只能反映 activation 結果，不得裁決 module 是否存在
+- 實作後至少跑：
+  - `flutter analyze`
+  - `flutter test`
+  - `flutter build macos --debug --target lib/main_dineCore.dart`

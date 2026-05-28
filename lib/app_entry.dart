@@ -11,7 +11,13 @@ Future<void> runProjectApp(ProjectContract project) async {
   WidgetsFlutterBinding.ensureInitialized();
   await World.boot(projectId: project.id);
   if (project is ProjectActivator) {
+    World.container.registry
+        .resolve<LifecycleStore>('lifecycle_store')
+        .setPhase(LifecyclePhase.activating);
     await (project as ProjectActivator).activate(World.container);
+    World.container.registry
+        .resolve<LifecycleStore>('lifecycle_store')
+        .setPhase(LifecyclePhase.running);
   }
 
   runApp(ProjectApp(project: project));
@@ -30,7 +36,7 @@ class ProjectApp extends StatelessWidget {
 
     return WorldLifecycleObserver(
       child: MaterialApp(
-        title: 'Moducore Platform - ${project.id}',
+        title: project.config.title,
         theme: project.buildTheme(),
         routes: routes,
         home: project.buildLayoutRoot(),
