@@ -18,6 +18,7 @@ class SettingsModule {
         ModuleRouteDescriptor(
           path: id,
           label: label,
+          builder: (_) => const SettingsPage(),
           area: 'sidebar',
           order: 20,
           access: const ModuleAccess(public: true, auth: true),

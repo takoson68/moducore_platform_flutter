@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moducore_platform_flutter/core/index.dart';
 import 'package:moducore_platform_flutter/projects/module_setup.dart';
+import 'package:moducore_platform_flutter/router/index.dart';
 
 void main() {
   test('route access rule rejects public=true auth=false', () {
@@ -14,6 +15,7 @@ void main() {
       ModuleRouteDescriptor(
         path: 'invalid',
         label: 'Invalid',
+        builder: (_) => const SizedBox.shrink(),
         access: const ModuleAccess(public: true, auth: false),
       ),
     ];
@@ -31,11 +33,13 @@ void main() {
       ModuleRouteDescriptor(
         path: 'disabled',
         label: 'Disabled',
+        builder: (_) => const SizedBox.shrink(),
         access: const ModuleAccess(public: false, auth: false),
       ),
       ModuleRouteDescriptor(
         path: 'ok',
         label: 'OK',
+        builder: (_) => const SizedBox.shrink(),
         access: const ModuleAccess(public: true, auth: true),
       ),
     ];
@@ -58,6 +62,7 @@ void main() {
       ModuleRouteDescriptor(
         path: 'secure',
         label: 'Secure',
+        builder: (_) => const SizedBox.shrink(),
         access: const ModuleAccess(public: false, auth: true),
       ),
     ]);
@@ -89,5 +94,27 @@ void main() {
     expect((demoStore as Map<String, Object>)['ok'], isTrue);
     expect(uiSlots.length, 1);
     expect(uiSlots.first.slot, 'topbar');
+  });
+
+  test('app router builds routes from runtime module bucket', () {
+    final AppContainer container = AppContainer.buildDefault(projectId: 'test');
+    final ModuleRegisterFacade facade = ModuleRegisterFacade(
+      registry: container.registry,
+    );
+
+    facade.routes(<ModuleRouteDescriptor>[
+      ModuleRouteDescriptor(
+        path: 'home',
+        label: 'Home',
+        builder: (_) => const Text('Home'),
+        access: const ModuleAccess(public: true, auth: true),
+      ),
+    ]);
+
+    final Map<String, WidgetBuilder> routes = AppRouter(
+      registry: container.registry,
+    ).buildRoutes();
+
+    expect(routes.keys, contains('/home'));
   });
 }

@@ -18,6 +18,7 @@ class HomeModule {
         ModuleRouteDescriptor(
           path: id,
           label: label,
+          builder: (_) => const HomePage(),
           area: 'sidebar',
           order: 10,
           access: const ModuleAccess(public: true, auth: true),

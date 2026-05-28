@@ -18,6 +18,7 @@ class ReportsModule {
         ModuleRouteDescriptor(
           path: id,
           label: label,
+          builder: (_) => const ReportsPage(),
           area: 'sidebar',
           order: 30,
           access: const ModuleAccess(public: true, auth: true),

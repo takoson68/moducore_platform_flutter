@@ -10,6 +10,7 @@ class ModuleRouteDescriptor {
     required this.path,
     required this.label,
     required this.access,
+    required this.builder,
     this.area = 'sidebar',
     this.order = 0,
     this.parent,
@@ -19,6 +20,7 @@ class ModuleRouteDescriptor {
   final String path;
   final String label;
   final ModuleAccess access;
+  final WidgetBuilder builder;
   final String area;
   final int order;
   final String? parent;

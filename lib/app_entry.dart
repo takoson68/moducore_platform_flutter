@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import 'projects/project_contract.dart';
+import 'router/index.dart';
 import 'world.dart';
 
 Future<void> runProjectApp(ProjectContract project) async {
@@ -21,9 +22,14 @@ class ProjectApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Map<String, WidgetBuilder> routes = AppRouter(
+      registry: World.container.registry,
+    ).buildRoutes();
+
     return MaterialApp(
       title: 'Moducore Platform - ${project.id}',
       theme: project.buildTheme(),
+      routes: routes,
       home: project.buildLayoutRoot(),
     );
   }
